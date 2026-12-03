@@ -1,3 +1,6 @@
-node_modules
+node_modules/
 .env
-coverage
+.env.*
+!.env.example
+coverage/
+.DS_Store

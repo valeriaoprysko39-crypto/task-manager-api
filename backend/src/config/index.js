@@ -1,8 +1,16 @@
-require('dotenv').config({ quiet: true });
+const path = require('path');
+
+require('dotenv').config({
+  path: path.resolve(__dirname, '../../../.env'),
+  quiet: true,
+});
 
 const required = ['DATABASE_URL', 'JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET'];
+
 for (const key of required) {
-  if (!process.env[key]) throw new Error(`Не задана переменная окружения ${key}`);
+  if (!process.env[key]) {
+    throw new Error(`Не задана переменная окружения ${key}`);
+  }
 }
 
 module.exports = {
